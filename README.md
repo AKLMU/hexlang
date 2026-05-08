@@ -180,6 +180,26 @@ The `docs/` folder contains a static GitHub Pages site. After publishing, the si
 
 Repository link: https://github.com/AKLMU/hexlang
 
+## Grammar
+
+The HexLang grammar link: [src/grammar.ohm](src/grammar.ohm).
+
+## Generated JavaScript Example
+
+HexLang:
+
+```hex
+summon x = 10;
+whisper(x + 5);
+```
+
+Generated JavaScript:
+
+```js
+let x = 10;
+console.log(x + 5);
+```
+
 ## Developer
 
 - Ahamad Aldousari — project developer and maintainer.

@@ -6,6 +6,10 @@
 
 HexLang is a small horror/occult-themed programming language implemented in JavaScript with [Ohm-JS](https://ohmjs.org/) for parsing and Jest for testing. It is designed as a compact compiler project with a readable grammar, separate compiler stages, static semantic analysis, safe optimizations, JavaScript code generation, examples, tests, and GitHub Pages documentation.
 
+I'm a big horror fan, so I had to choose this theme for my own project! I was also working on a horror game concept that involved cultists, so it was very fitting as well.
+
+Building the compiler pipeline was difficult, since the parser, optimization, etc had to be connected in a clean way. The compiler should output helpful error messages.
+
 ## Concept
 
 HexLang source files use the `.hex` extension. The language uses horror-themed keywords while keeping compiler internals conventional.

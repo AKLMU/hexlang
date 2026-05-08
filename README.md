@@ -8,7 +8,7 @@ HexLang is a small horror/occult-themed programming language implemented in Java
 
 ## Concept
 
-HexLang source files use the `.hex` extension. The language uses occult-flavored keywords while keeping compiler internals professional and conventional.
+HexLang source files use the `.hex` extension. The language uses horror-themed keywords while keeping compiler internals conventional.
 
 ```hex
 summon x = 10;

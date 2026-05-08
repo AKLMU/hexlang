@@ -1,0 +1,68 @@
+HexLang {
+  Program     = Statement*
+
+  Statement   = VarDecl
+              | FuncDecl
+              | Assignment
+              | IfStmt
+              | LoopStmt
+              | ReturnStmt
+              | PrintStmt
+              | ExprStmt
+
+  VarDecl     = "summon" ident "=" Exp ";"
+  Assignment  = ident "=" Exp ";"
+  FuncDecl    = "ritual" ident "(" Params? ")" Block
+  Params      = ident ("," ident)*
+  Block       = "{" Statement* "}"
+  IfStmt      = "omen" Exp Block ElsePart?
+  ElsePart    = "otherwise" Block
+  LoopStmt    = "repeat" Exp Block
+  ReturnStmt  = "offer" Exp? ";"
+  PrintStmt   = "whisper" "(" Args? ")" ";"
+  ExprStmt    = Exp ";"
+  Args        = Exp ("," Exp)*
+
+  Exp         = OrExp
+  OrExp       = OrExp "or" AndExp -- or
+              | AndExp              -- base
+  AndExp      = AndExp "and" EqualityExp -- and
+              | EqualityExp              -- base
+  EqualityExp = EqualityExp eqop RelExp -- equality
+              | RelExp                 -- base
+  RelExp      = RelExp relop AddExp -- relational
+              | AddExp              -- base
+  AddExp      = AddExp addop MulExp -- additive
+              | MulExp             -- base
+  MulExp      = MulExp mulop UnaryExp -- multiplicative
+              | UnaryExp             -- base
+  UnaryExp    = "not" UnaryExp -- not
+              | "-" UnaryExp   -- neg
+              | Primary        -- base
+  Primary     = ident "(" Args? ")" -- call
+              | number              -- number
+              | string              -- string
+              | "true"              -- true
+              | "false"             -- false
+              | nullword            -- null
+              | ident               -- ident
+              | "(" Exp ")"         -- parens
+
+  eqop        = "==" | "!="
+  relop       = "<=" | ">=" | "<" | ">"
+  addop       = "+" | "-"
+  mulop       = "*" | "/" | "%"
+  nullword    = "null" | "void"
+
+  ident       = ~reserved letter idchar*
+  idchar      = alnum | "_"
+  reserved    = ("summon" | "ritual" | "offer" | "whisper" | "omen" | "otherwise" | "repeat" | "true" | "false" | "null" | "void" | "and" | "or" | "not") ~idchar
+  number      = digit+ ("." digit+)?
+  string      = "\"" stringChar* "\""
+  stringChar  = escape | ~("\\" | "\"" | "\n" | "\r") any
+  escape      = "\\" ("\"" | "\\" | "n" | "t" | "r")
+
+  space      += lineComment | blockComment
+  lineComment = "//" (~"\n" any)*
+  blockComment = "/*" (~"*/" any)* "*/"
+}

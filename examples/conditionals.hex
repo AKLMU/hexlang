@@ -1,0 +1,7 @@
+summon result = 7;
+
+omen result > 5 {
+  whisper("The ritual succeeded");
+} otherwise {
+  whisper("The ritual failed");
+}

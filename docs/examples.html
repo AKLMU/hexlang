@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HexLang Examples</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <img class="site-logo" src="hexlang-logo.svg" alt="HexLang star logo" width="88" height="88" />
+      <span class="badge">Examples</span>
+      <h1>Ritual scripts</h1>
+      <p>Small HexLang programs covering the core language.</p>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="examples.html">Examples</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Hello</h2>
+        <pre><code>whisper("The circle opens.");</code></pre>
+      </section>
+      <section class="card">
+        <h2>Variables</h2>
+        <pre><code>summon candles = 13;
+summon shadows = candles + 7;
+whisper(shadows);</code></pre>
+      </section>
+      <section class="card">
+        <h2>Functions</h2>
+        <pre><code>ritual bind(a, b) {
+  offer a + b;
+}
+
+summon result = bind(3, 4);
+whisper(result);</code></pre>
+      </section>
+      <section class="card">
+        <h2>Conditionals</h2>
+        <pre><code>summon omenStrength = 8;
+
+omen omenStrength > 5 {
+  whisper("strong omen");
+} otherwise {
+  whisper("weak omen");
+}</code></pre>
+      </section>
+      <section class="card">
+        <h2>Loop</h2>
+        <pre><code>summon i = 0;
+repeat i < 5 {
+  whisper(i);
+  i = i + 1;
+}</code></pre>
+      </section>
+      <section class="card">
+        <h2>Error example</h2>
+        <pre><code>// phantom is not declared
+whisper(phantom);</code></pre>
+      </section>
+    </main>
+    <footer>Use <code>npm run run -- examples/loops.hex</code> to execute an example.</footer>
+  </body>
+</html>

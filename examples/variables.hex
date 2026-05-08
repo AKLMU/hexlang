@@ -1,0 +1,4 @@
+summon candles = 6;
+summon bones = 4;
+summon sign = candles * bones + 3;
+whisper(sign);

@@ -1,0 +1,2 @@
+// Semantic error example: phantom is used before declaration.
+whisper(phantom);

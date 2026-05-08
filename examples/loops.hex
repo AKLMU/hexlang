@@ -1,0 +1,6 @@
+summon i = 0;
+
+repeat i < 5 {
+  whisper(i);
+  i = i + 1;
+}

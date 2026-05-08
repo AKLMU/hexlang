@@ -1,0 +1,53 @@
+{
+  "name": "hexlang",
+  "version": "1.0.0",
+  "description": "HexLang: a small horror-themed programming language built with JavaScript and Ohm.",
+  "main": "src/compiler.js",
+  "bin": {
+    "hexlang": "src/cli.js"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+    "test:coverage": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
+    "parse": "node src/cli.js parse",
+    "analyze": "node src/cli.js analyze",
+    "optimize": "node src/cli.js optimize",
+    "generate": "node src/cli.js generate",
+    "compile": "node src/cli.js compile",
+    "run": "node src/cli.js run"
+  },
+  "keywords": [
+    "compiler",
+    "programming-language",
+    "ohm-js",
+    "jest",
+    "hexlang"
+  ],
+  "author": "Ahamad Aldousari",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "ohm-js": "^17.1.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "prettier": "^3.3.3"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverage": true,
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/cli.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "statements": 100
+      }
+    }
+  }
+}

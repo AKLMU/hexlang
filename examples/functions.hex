@@ -1,0 +1,6 @@
+ritual bind(a, b) {
+  offer a + b;
+}
+
+summon result = bind(3, 4);
+whisper(result);

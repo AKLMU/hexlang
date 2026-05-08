@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HexLang</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <img class="site-logo" src="hexlang-logo.svg" alt="HexLang star logo" width="88" height="88" />
+      <span class="badge">JavaScript + Ohm compiler project</span>
+      <h1>HexLang</h1>
+      <p>A compact occult-themed language with a serious compiler pipeline.</p>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="examples.html">Examples</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Syntax overview</h2>
+        <pre><code>summon x = 10;
+whisper(x + 5);
+
+ritual add(a, b) {
+  offer a + b;
+}
+
+omen add(2, 3) == 5 {
+  whisper("bound");
+}</code></pre>
+      </section>
+      <section class="grid">
+        <article class="card">
+          <h2>Semantic rules</h2>
+          <p>HexLang checks declaration before use, same-scope redeclaration, block scoping, function arity, duplicate parameters, offer placement, assignment targets, operators, and boolean-like conditions.</p>
+        </article>
+        <article class="card">
+          <h2>Pipeline</h2>
+          <p>Source code flows through parser, analyzer, optimizer, generator, and CLI orchestration. Each stage is separately testable.</p>
+        </article>
+      </section>
+      <section class="card">
+        <h2>Run the CLI</h2>
+        <pre><code>npm install
+npm run parse -- examples/hello.hex
+npm run analyze -- examples/hello.hex
+npm run run -- examples/hello.hex</code></pre>
+      </section>
+      <section class="grid">
+        <article class="card">
+          <h2>Developer</h2>
+          <p>Ahamad Aldousari — project developer and maintainer.</p>
+        </article>
+        <article class="card">
+          <h2>Repository</h2>
+          <p><a href="https://github.com/AKLMU/hexlang">View the HexLang GitHub repository</a>.</p>
+        </article>
+      </section>
+    </main>
+    <footer>HexLang is released under the MIT License.</footer>
+  </body>
+</html>
